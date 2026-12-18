@@ -332,7 +332,7 @@
             <form id="contactForm">
               <!-- Contact Photo -->
               <div class="contact-photo-section">
-                <div class="contact-photo-preview">
+                <div class="contact-photo-preview" id="contactPhotoPreview">
                   <i class="fas fa-user"></i>
                 </div>
                 <label
@@ -360,8 +360,10 @@
                   class="form-control"
                   id="fullName"
                   placeholder="Enter full name"
+                  oninput="validate('fullName')"
                   required
                 />
+                <div id="fullNameAlert" class="text-danger small mt-1 d-none"> Name should contain only letters and spaces (2-50 characters)</div>
               </div>
 
               <div class="form-group">
@@ -373,8 +375,10 @@
                   class="form-control"
                   id="phoneNumber"
                   placeholder="e.g., 01012345678"
+                  oninput="validate('phoneNumber')"
                   required
                 />
+                <div id="phoneNumberAlert" class="text-danger small mt-1 d-none"> Please enter a valid Egyptian phone number</div>
               </div>
 
               <div class="form-group">
@@ -383,8 +387,10 @@
                   type="email"
                   class="form-control"
                   id="emailAddress"
+                  oninput="validate('emailAddress')"
                   placeholder="name@example.com"
                 />
+                <div id="emailAddressAlert" class="text-danger small mt-1 d-none"> Please enter a valid email address</div>
               </div>
 
               <div class="form-group">
